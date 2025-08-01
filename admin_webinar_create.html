@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCraft ThinkSpace - Add New Webinar</title>
+    
+    <!-- Preload resources -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700&display=swap" as="style">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0d2e14;
+            --primary-light: #1e4d2a;
+            --primary-dark: #071d0c;
+            --secondary: #d46a1a;
+            --secondary-light: #e67e22;
+            --secondary-dark: #b35716;
+            --accent: #e8b417;
+            --dark: #1e2b38;
+            --darker: #0f161e;
+            --light: #e0e6eb;
+            --lighter: #f0f2f5;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --white: #fff;
+            --black: #000;
+            --gray: #bdc3c7;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --info: #3498db;
+            
+            --sidebar-width: 280px;
+            --header-height: 70px;
+            
+            --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --radius: 12px;
+            --radius-sm: 6px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--lighter);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Layout */
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .admin-sidebar {
+            width: var(--sidebar-width);
+            background: var(--primary);
+            color: var(--white);
+            position: fixed;
+            height: 100vh;
+            transition: var(--transition);
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .sidebar-header h2 span {
+            color: var(--accent);
+        }
+
+        .sidebar-menu {
+            padding: 1.5rem 0;
+        }
+
+        .menu-title {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            margin: 0.25rem 0;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .menu-item.active {
+            border-left: 4px solid var(--accent);
+        }
+
+        .menu-item i {
+            margin-right: 1rem;
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .menu-item .badge {
+            margin-left: auto;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .admin-main {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            transition: var(--transition);
+        }
+
+        /* Header */
+        .admin-header {
+            height: var(--header-height);
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .toggle-sidebar {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--text);
+            cursor: pointer;
+            margin-right: 1.5rem;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+
+        .user-name {
+            font-weight: 500;
+        }
+
+        .notification-icon {
+            position: relative;
+            font-size: 1.25rem;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: var(--white);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        /* Content Area */
+        .admin-content {
+            padding: 2rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .page-actions .btn {
+            margin-left: 0.75rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            border-left: 4px solid;
+        }
+
+        .stat-card.primary {
+            border-color: var(--primary);
+        }
+
+        .stat-card.success {
+            border-color: var(--success);
+        }
+
+        .stat-card.warning {
+            border-color: var(--warning);
+        }
+
+        .stat-card.danger {
+            border-color: var(--danger);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: var(--white);
+        }
+
+        .stat-icon.primary {
+            background: var(--primary);
+        }
+
+        .stat-icon.success {
+            background: var(--success);
+        }
+
+        .stat-icon.warning {
+            background: var(--warning);
+        }
+
+        .stat-icon.danger {
+            background: var(--danger);
+        }
+
+        .stat-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray);
+            vertical-align: middle;
+        }
+
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table tr:hover td {
+            background: rgba(212, 106, 26, 0.05);
+        }
+
+        .table .badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-primary {
+            background: rgba(13, 46, 20, 0.1);
+            color: var(--primary);
+        }
+
+        .badge-success {
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(243, 156, 18, 0.1);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+        }
+
+        .user-avatar-sm {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 0.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem 1.25rem;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--gray);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: var(--lighter);
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border-radius: 50%;
+        }
+
+        /* Charts */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 2rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray);
+            border-radius: var(--radius-sm);
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(13, 46, 20, 0.1);
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 16px 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .admin-sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .admin-sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .admin-main {
+                margin-left: 0;
+            }
+            
+            .admin-main.active {
+                margin-left: var(--sidebar-width);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .page-actions {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            
+            .page-actions .btn {
+                margin-left: 0;
+                flex: 1;
+            }
+        }
+        
+        /* Form Layout */
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+        }
+        
+        .form-section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .form-section-header i {
+            margin-right: 0.75rem;
+            color: var(--primary);
+        }
+        
+        .form-section-header h3 {
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-label.required::after {
+            content: '*';
+            color: var(--danger);
+            margin-left: 0.25rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray);
+            border-radius: var(--radius-sm);
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(13, 46, 20, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 16px 12px;
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .form-check-input {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .form-check-label {
+            font-size: 0.9rem;
+        }
+        
+        .datetime-inputs {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .datetime-inputs .form-group {
+            flex: 1;
+        }
+        
+        .speaker-select {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background: var(--lighter);
+            border-radius: var(--radius-sm);
+        }
+        
+        .speaker-select img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .speaker-info {
+            flex: 1;
+        }
+        
+        .speaker-info h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.1rem;
+        }
+        
+        .speaker-info p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+        
+        .remove-speaker {
+            color: var(--danger);
+            cursor: pointer;
+        }
+        
+        .image-upload {
+            border: 2px dashed var(--gray);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .image-upload:hover {
+            border-color: var(--primary);
+        }
+        
+        .image-upload i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+        
+        .image-upload p {
+            margin-bottom: 0;
+        }
+        
+        .image-preview {
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .image-preview img {
+            max-width: 100%;
+            border-radius: var(--radius-sm);
+            max-height: 200px;
+            object-fit: cover;
+        }
+        
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray);
+            margin-top: 2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .datetime-inputs {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar (same as admin.html) -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Mind<span>Craft</span></h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="index.html" class="menu-item">
+                    <i class='fas fa-home'></i>
+                    View Site
+                </a>
+                <a href="admin.html" class="menu-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+                <a href="admin_webinar_create.html" class="menu-item active">
+                    <i class="fas fa-video"></i>
+                    Webinars
+                </a>
+                <a href="admin_blog_list.html" class="menu-item">
+                    <i class="fas fa-book-open"></i>
+                    Blog Posts
+                </a>
+                <a href="admin_members.html" class="menu-item">
+                    <i class="fas fa-user-friends"></i>
+                    Members
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    System Settings
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-user-shield"></i>
+                    Staff Management
+                </a>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="header-left">
+                    <button class="toggle-sidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h3>Add New Webinar</h3>
+                </div>
+                
+                <div class="header-right">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    
+                    <div class="user-menu">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Admin User" class="user-avatar">
+                        <span class="user-name">Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content Area -->
+            <div class="admin-content">
+                <div class="page-header">
+                    <h1 class="page-title">Create New Webinar</h1>
+                    <div class="page-actions">
+                        <button class="btn btn-outline">
+                            <i class="fas fa-arrow-left"></i> Back to Webinars
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Form Container -->
+                <div class="form-container">
+                    <form id="webinarForm">
+                        <!-- Basic Information Section -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <i class="fas fa-info-circle"></i>
+                                <h3>Basic Information</h3>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="webinarTitle" class="form-label required">Webinar Title</label>
+                                    <input type="text" id="webinarTitle" class="form-control" placeholder="Enter webinar title" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="webinarCategory" class="form-label required">Category</label>
+                                    <select id="webinarCategory" class="form-control form-select" required>
+                                        <option value="">Select category</option>
+                                        <option value="mindset">Mindset Engineering</option>
+                                        <option value="creativity">Creative Development</option>
+                                        <option value="innovation">Innovation Activation</option>
+                                        <option value="business">Business Strategy</option>
+                                        <option value="career">Career Growth</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="webinarStatus" class="form-label required">Status</label>
+                                    <select id="webinarStatus" class="form-control form-select" required>
+                                        <option value="draft">Draft</option>
+                                        <option value="published">Published</option>
+                                        <option value="completed">Completed</option>
+                                        <option value="cancelled">Cancelled</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="webinarDescription" class="form-label required">Description</label>
+                                    <textarea id="webinarDescription" class="form-control" placeholder="Enter webinar description" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Date & Time Section -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <i class="fas fa-calendar-alt"></i>
+                                <h3>Date & Time</h3>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="webinarDate" class="form-label required">Date</label>
+                                    <input type="date" id="webinarDate" class="form-control" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label required">Time</label>
+                                    <div class="datetime-inputs">
+                                        <div class="form-group">
+                                            <input type="time" id="startTime" class="form-control" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="time" id="endTime" class="form-control" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="timezone" class="form-label required">Timezone</label>
+                                    <select id="timezone" class="form-control form-select" required>
+                                        <option value="GMT+1">West Africa Time (GMT+1)</option>
+                                        <option value="GMT+2">Central Africa Time (GMT+2)</option>
+                                        <option value="GMT+3">East Africa Time (GMT+3)</option>
+                                        <option value="GMT+0">Greenwich Mean Time (GMT)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="registrationDeadline" class="form-label">Registration Deadline</label>
+                                    <input type="datetime-local" id="registrationDeadline" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Speakers Section -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <i class="fas fa-user-tie"></i>
+                                <h3>Speakers</h3>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="selectSpeaker" class="form-label">Add Speaker</label>
+                                    <select id="selectSpeaker" class="form-control form-select">
+                                        <option value="">Select speaker</option>
+                                        <option value="1">Kwame Asante</option>
+                                        <option value="2">Amina Diallo</option>
+                                        <option value="3">Nia Adeola</option>
+                                        <option value="4">David Okafor</option>
+                                        <option value="5">Olanipekun Opcoluwa</option>
+                                        <option value="6">Joy Salami</option>
+                                        <option value="7">Samuel Akanbi</option>
+                                    </select>
+                                    <button type="button" class="btn btn-outline" style="margin-top: 0.5rem;">
+                                        <i class="fas fa-plus"></i> Add New Speaker
+                                    </button>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label class="form-label">Selected Speakers</label>
+                                    <div id="selectedSpeakers">
+                                        <!-- Speaker cards will be added here dynamically -->
+                                        <div class="speaker-select">
+                                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Kwame Asante">
+                                            <div class="speaker-info">
+                                                <h4>Kwame Asante</h4>
+                                                <p>Chief Technology Officer</p>
+                                            </div>
+                                            <i class="fas fa-times remove-speaker"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Media Section -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <i class="fas fa-image"></i>
+                                <h3>Media</h3>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label class="form-label">Featured Image</label>
+                                    <div class="image-upload" id="imageUpload">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Click to upload or drag and drop</p>
+                                        <p class="small">Recommended size: 1200x630px (JPG, PNG)</p>
+                                    </div>
+                                    <div class="image-preview" id="imagePreview">
+                                        <img src="" alt="Preview">
+                                    </div>
+                                    <input type="file" id="featuredImage" accept="image/*" style="display: none;">
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="videoUrl" class="form-label">Video URL (for recorded webinars)</label>
+                                    <input type="url" id="videoUrl" class="form-control" placeholder="https://youtube.com/watch?v=...">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Registration Section -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <i class="fas fa-users"></i>
+                                <h3>Registration Settings</h3>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="maxAttendees" class="form-label">Maximum Attendees</label>
+                                    <input type="number" id="maxAttendees" class="form-control" placeholder="Leave empty for unlimited">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="registrationType" class="form-label">Registration Type</label>
+                                    <select id="registrationType" class="form-control form-select">
+                                        <option value="free">Free</option>
+                                        <option value="paid">Paid</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group" id="priceField" style="display: none;">
+                                    <label for="price" class="form-label">Price (Naira)</label>
+                                    <input type="number" id="price" class="form-control" placeholder="0.00" step="50.0" min="0">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Registration Options</label>
+                                    <div class="form-check">
+                                        <input type="checkbox" id="requireApproval" class="form-check-input">
+                                        <label for="requireApproval" class="form-check-label">Require approval for registration</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="checkbox" id="sendConfirmation" class="form-check-input" checked>
+                                        <label for="sendConfirmation" class="form-check-label">Send confirmation email</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="checkbox" id="sendReminder" class="form-check-input" checked>
+                                        <label for="sendReminder" class="form-check-label">Send reminder email</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="button" class="btn btn-secondary">
+                                <i class="fas fa-save"></i> Save Draft
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check"></i> Publish Webinar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle sidebar
+            const toggleSidebar = document.querySelector('.toggle-sidebar');
+            const adminSidebar = document.querySelector('.admin-sidebar');
+            const adminMain = document.querySelector('.admin-main');
+            
+            if (toggleSidebar) {
+                toggleSidebar.addEventListener('click', function() {
+                    adminSidebar.classList.toggle('active');
+                    adminMain.classList.toggle('active');
+                });
+            }
+            
+            // Image upload preview
+            const imageUpload = document.getElementById('imageUpload');
+            const featuredImage = document.getElementById('featuredImage');
+            const imagePreview = document.getElementById('imagePreview');
+            
+            imageUpload.addEventListener('click', function() {
+                featuredImage.click();
+            });
+            
+            featuredImage.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        imagePreview.querySelector('img').src = event.target.result;
+                        imagePreview.style.display = 'block';
+                        imageUpload.style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // Show/hide price field based on registration type
+            const registrationType = document.getElementById('registrationType');
+            const priceField = document.getElementById('priceField');
+            
+            registrationType.addEventListener('change', function() {
+                priceField.style.display = this.value === 'paid' ? 'block' : 'none';
+            });
+            
+            // Remove speaker
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-speaker')) {
+                    e.target.closest('.speaker-select').remove();
+                }
+            });
+            
+            // Add speaker
+            const selectSpeaker = document.getElementById('selectSpeaker');
+            const selectedSpeakers = document.getElementById('selectedSpeakers');
+            
+            selectSpeaker.addEventListener('change', function() {
+                if (this.value) {
+                    const speakerId = this.value;
+                    const speakerName = this.options[this.selectedIndex].text;
+                    
+                    const speakerCard = document.createElement('div');
+                    speakerCard.className = 'speaker-select';
+                    speakerCard.innerHTML = `
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="${speakerName}">
+                        <div class="speaker-info">
+                            <h4>${speakerName}</h4>
+                            <p>Speaker</p>
+                        </div>
+                        <i class="fas fa-times remove-speaker"></i>
+                    `;
+                    
+                    selectedSpeakers.appendChild(speakerCard);
+                    this.value = '';
+                }
+            });
+            
+            // Form submission
+            const webinarForm = document.getElementById('webinarForm');
+            webinarForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Webinar created successfully!');
+                // window.location.href = 'webinars.html';
+            });
+        });
+    </script>
+</body>
+</html>
